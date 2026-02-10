@@ -1,0 +1,40 @@
+<div class="container py-4">
+  <div class="glass-card p-4 mb-4">
+    <h2 class="text-vibrant mb-3 text-center">Find Your Perfect Feline 🐱</h2>
+    <div class="form-group mb-4">
+      <label for="breedSelect" class="text-light">Select a Breed:</label>
+      <select id="breedSelect" class="form-select custom-select" [(ngModel)]="selectedBreedId" (change)="onBreedSelect()">
+        <option value="" disabled selected>Choose a breed...</option>
+        <option *ngFor="let breed of breeds" [value]="breed.id">{{ breed.name }}</option>
+      </select>
+    </div>
+
+    <div *ngIf="loading" class="text-center p-5">
+      <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="selectedBreed && !loading" class="fade-in">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4">
+          <div class="carousel-container">
+            <div class="carousel-slide" *ngFor="let img of breedImages; let i = index" [class.active]="currentSlide === i">
+              <img [src]="img.url" alt="Cat Image" class="img-fluid rounded shadow">
+            </div>
+            <button (click)="prevSlide()" class="carousel-btn prev" *ngIf="breedImages.length > 1">❮</button>
+            <button (click)="nextSlide()" class="carousel-btn next" *ngIf="breedImages.length > 1">❯</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <h3 class="text-vibrant">{{ selectedBreed.name }}</h3>
+          <p class="text-light italic mb-3">{{ selectedBreed.temperament }}</p>
+          <div class="glass-info p-3 mb-3">
+            <p><strong>Origin:</strong> {{ selectedBreed.origin }}</p>
+            <p><strong>Life Span:</strong> {{ selectedBreed.life_span }} years</p>
+            <p>{{ selectedBreed.description }}</p>
+          </div>
+          <a *ngIf="selectedBreed.wikipedia_url" [href]="selectedBreed.wikipedia_url" target="_blank" class="btn btn-outline-vibrant">Learn More on Wikipedia</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

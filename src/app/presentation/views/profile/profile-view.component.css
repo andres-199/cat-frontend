@@ -1,0 +1,57 @@
+.container {
+	max-width: 600px;
+	margin: 0 auto;
+	color: white;
+}
+
+.glass-profile-card {
+	background: rgba(255, 255, 255, 0.05);
+	backdrop-filter: blur(20px);
+	border-radius: 30px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	overflow: hidden;
+}
+
+.profile-header {
+	background: rgba(254, 107, 139, 0.2);
+	padding: 3rem 1rem;
+	text-align: center;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar {
+	font-size: 4rem;
+	margin-bottom: 1rem;
+}
+
+.text-vibrant {
+	color: #fe6b8b;
+	margin-bottom: 0.5rem;
+}
+
+.info-row {
+	display: flex;
+	justify-content: space-between;
+	padding: 1rem 0;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-row:last-child {
+	border-bottom: none;
+}
+
+.fade-in {
+	animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

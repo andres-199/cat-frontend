@@ -1,0 +1,34 @@
+<div class="container py-4">
+  <div class="glass-card p-4">
+    <h2 class="text-vibrant mb-4 text-center">Breed Explorer 🔎</h2>
+
+    <div class="search-box mb-4">
+      <input type="text" class="form-control glass-input" [(ngModel)]="searchQuery" placeholder="Search by name..." (keyup.enter)="onSearch()">
+      <button class="btn btn-vibrant" (click)="onSearch()">Search</button>
+    </div>
+
+    <div class="table-container fade-in">
+      <table class="table custom-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Origin</th>
+            <th>Temperament</th>
+            <th>Life Span</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let breed of filteredBreeds">
+            <td>{{ breed.name }}</td>
+            <td>{{ breed.origin }}</td>
+            <td>{{ breed.temperament }}</td>
+            <td>{{ breed.life_span }} years</td>
+          </tr>
+          <tr *ngIf="filteredBreeds.length === 0">
+            <td colspan="4" class="text-center p-4">No breeds found matching your search.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

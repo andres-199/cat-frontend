@@ -1,0 +1,80 @@
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+	color: white;
+}
+
+.glass-card {
+	background: rgba(255, 255, 255, 0.05);
+	backdrop-filter: blur(15px);
+	border-radius: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-box {
+	display: flex;
+	gap: 1rem;
+}
+
+.glass-input {
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	color: white;
+}
+
+.btn-vibrant {
+	background: linear-gradient(45deg, #fe6b88 30%, #ff8e53 90%);
+	color: white;
+	border: none;
+	font-weight: 600;
+	padding: 0.5rem 1.5rem;
+}
+
+.table-container {
+	border-radius: 15px;
+	overflow: hidden;
+	margin-top: 1rem;
+}
+
+.custom-table {
+	color: white;
+	margin-bottom: 0;
+}
+
+.custom-table thead th {
+	background: rgba(254, 107, 139, 0.5);
+	border: none;
+	border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-table tbody tr {
+	background: rgba(255, 255, 255, 0.02);
+	transition: background 0.3s;
+}
+
+.custom-table tbody tr:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.custom-table td {
+	border-color: rgba(255, 255, 255, 0.05);
+	vertical-align: middle;
+}
+
+.text-vibrant {
+	color: #fe6b8b;
+}
+
+.fade-in {
+	animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}

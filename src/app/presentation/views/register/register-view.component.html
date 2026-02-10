@@ -1,0 +1,25 @@
+<div class="auth-container">
+  <div class="glass-auth-card fade-in">
+    <h2 class="text-center mb-4 text-vibrant">Join the Colony 🐾</h2>
+    <form (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-control glass-input" [(ngModel)]="user.username" name="username" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control glass-input" [(ngModel)]="user.email" name="email" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control glass-input" [(ngModel)]="user.password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-vibrant w-100 mb-3" [disabled]="loading">
+        {{ loading ? 'Creating Account...' : 'Register' }}
+      </button>
+      <p class="text-center text-light">Already have an account? <a routerLink="/login" class="text-vibrant">Login here</a></p>
+      <div *ngIf="success" class="alert alert-success mt-3">Account created! Redirecting...</div>
+      <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+    </form>
+  </div>
+</div>

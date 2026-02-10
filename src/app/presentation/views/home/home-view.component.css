@@ -1,0 +1,119 @@
+.container {
+	max-width: 1000px;
+	margin: 0 auto;
+	color: white;
+}
+
+.glass-card {
+	background: rgba(255, 255, 255, 0.05);
+	backdrop-filter: blur(15px);
+	border-radius: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.custom-select {
+	background: rgba(255, 255, 255, 0.1);
+	color: white;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.custom-select option {
+	background: #333;
+}
+
+.text-vibrant {
+	color: #fe6b8b;
+	text-shadow: 0 0 10px rgba(254, 107, 139, 0.3);
+}
+
+.glass-info {
+	background: rgba(0, 0, 0, 0.2);
+	border-radius: 10px;
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.carousel-container {
+	position: relative;
+	height: 350px;
+	overflow: hidden;
+	border-radius: 15px;
+}
+
+.carousel-slide {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+	opacity: 0;
+	transition: opacity 0.5s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.carousel-slide.active {
+	opacity: 1;
+}
+
+.carousel-slide img {
+	object-fit: cover;
+	width: 100%;
+	height: 100%;
+}
+
+.carousel-btn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: rgba(0, 0, 0, 0.5);
+	color: white;
+	border: none;
+	padding: 1rem;
+	cursor: pointer;
+	border-radius: 50%;
+	z-index: 10;
+	font-size: 1.2rem;
+}
+
+.carousel-btn.prev {
+	left: 10px;
+}
+
+.carousel-btn.next {
+	right: 10px;
+}
+
+.spinner {
+	border: 4px solid rgba(255, 255, 255, 0.1);
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	border-left-color: #fe6b8b;
+	animation: spin 1s linear infinite;
+	margin: 0 auto;
+}
+
+@keyframes spin {
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.fade-in {
+	animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

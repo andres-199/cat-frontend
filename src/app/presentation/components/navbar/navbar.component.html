@@ -1,0 +1,15 @@
+<nav class="glass-nav">
+  <div class="logo">CatVibes 🐾</div>
+  <div class="links">
+    <a routerLink="/breeds" routerLinkActive="active">Breeds</a>
+    <a routerLink="/search" routerLinkActive="active">Search</a>
+    <ng-container *ngIf="!isLoggedIn()">
+      <a routerLink="/login" class="btn btn-login">Login</a>
+      <a routerLink="/register" class="btn btn-register">Register</a>
+    </ng-container>
+    <ng-container *ngIf="isLoggedIn()">
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
+      <button (click)="logout()" class="btn btn-logout">Logout</button>
+    </ng-container>
+  </div>
+</nav>
